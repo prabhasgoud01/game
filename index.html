@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="GTA Vice City Style Game - Offline Web Game">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Vice City - Offline Game</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="vice-city-logo">
+                <div class="logo-top">GRAND THEFT AUTO</div>
+                <div class="logo-main">VICE CITY</div>
+                <div class="logo-anniversary">
+                    <span class="anniversary-text">10TH ANNIVERSARY</span>
+                </div>
+            </div>
+            <div class="rockstar-presents">ROCKSTAR GAMES PRESENTS</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Loading...</p>
+            <div class="loading-tips">
+                <p>Welcome to Vice City</p>
+                <p>Where the sun shines, the palm trees sway, and crime pays</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Controls Help Overlay (shown initially) -->
+        <div id="controls-overlay">
+            <div class="controls-content">
+                <h2>HOW TO PLAY</h2>
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <strong>WASD / Arrow Keys</strong>
+                        <span>Move Player</span>
+                    </div>
+                    <div class="control-item">
+                        <strong>Mouse</strong>
+                        <span>Look Around</span>
+                    </div>
+                    <div class="control-item">
+                        <strong>SPACE</strong>
+                        <span>Jump</span>
+                    </div>
+                    <div class="control-item">
+                        <strong>E</strong>
+                        <span>Enter/Exit Vehicle</span>
+                    </div>
+                    <div class="control-item">
+                        <strong>ESC</strong>
+                        <span>Pause Menu</span>
+                    </div>
+                </div>
+                <p class="controls-tip">Walk near a vehicle and press E to enter it!</p>
+                <button class="menu-btn" id="btn-start-game">START GAME</button>
+            </div>
+        </div>
+        
+        <!-- HUD Elements -->
+        <div id="hud">
+            <!-- Minimap -->
+            <div id="minimap">
+                <canvas id="minimap-canvas"></canvas>
+            </div>
+            
+            <!-- Health Bar -->
+            <div id="health-bar">
+                <div class="bar-label">HEALTH</div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="health-fill"></div>
+                </div>
+            </div>
+            
+            <!-- Money Display -->
+            <div id="money-display">
+                <span class="money-icon">$</span>
+                <span id="money-amount">5000</span>
+            </div>
+            
+            <!-- Mission Display -->
+            <div id="mission-display">
+                <div class="mission-title">MISSION</div>
+                <div id="mission-text">Explore the city</div>
+            </div>
+            
+            <!-- Speedometer (when in vehicle) -->
+            <div id="speedometer" class="hidden">
+                <div class="speed-value" id="speed-value">0</div>
+                <div class="speed-unit">MPH</div>
+            </div>
+        </div>
+        
+        <!-- Mobile Controls -->
+        <div id="mobile-controls">
+            <div class="control-pad left-pad">
+                <div class="control-button" id="btn-up">↑</div>
+                <div class="control-row">
+                    <div class="control-button" id="btn-left">←</div>
+                    <div class="control-button" id="btn-down">↓</div>
+                    <div class="control-button" id="btn-right">→</div>
+                </div>
+            </div>
+            <div class="control-pad right-pad">
+                <div class="control-button action-btn" id="btn-action">A</div>
+                <div class="control-button action-btn" id="btn-jump">J</div>
+            </div>
+        </div>
+        
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="hidden">
+            <div class="menu-content">
+                <h2>PAUSED</h2>
+                <button class="menu-btn" id="btn-resume">RESUME</button>
+                <button class="menu-btn" id="btn-restart">RESTART</button>
+                <button class="menu-btn" id="btn-help">HELP</button>
+            </div>
+        </div>
+        
+        <!-- Help Screen -->
+        <div id="help-screen" class="hidden">
+            <div class="help-content">
+                <h2>CONTROLS</h2>
+                <div class="help-section">
+                    <h3>Desktop:</h3>
+                    <p>WASD / Arrow Keys - Move</p>
+                    <p>Space - Jump / Enter Vehicle</p>
+                    <p>E - Action / Exit Vehicle</p>
+                    <p>Mouse - Look Around</p>
+                    <p>ESC - Pause</p>
+                </div>
+                <div class="help-section">
+                    <h3>Mobile:</h3>
+                    <p>Touch Controls - Move</p>
+                    <p>A Button - Action</p>
+                    <p>J Button - Jump</p>
+                </div>
+                <button class="menu-btn" id="btn-close-help">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/assetLoader.js?v=1"></script>
+    <script src="js/assets-config.js?v=1"></script>
+    <script src="js/assetHelper.js?v=1"></script>
+    <script src="js/game.js?v=10"></script>
+    <script src="js/player.js?v=7"></script>
+    <script src="js/vehicle.js?v=8"></script>
+    <script src="js/city.js?v=6"></script>
+    <script src="js/ui.js?v=7"></script>
+    <script src="js/main.js?v=7"></script>
+    <script src="js/main.js?v=6"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
+
